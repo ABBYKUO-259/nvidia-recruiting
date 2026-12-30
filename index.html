@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA Taiwan Recruitment · Abby Kuo</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --surface: #141414;
+      --surface-hover: #1c1c1c;
+      --border: #262626;
+      --green: #76b900;
+      --green-hover: #88d400;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--green);
+      color: #000;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--green);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Section Header */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 36px;
+    }
+
+    /* Direct Sourcing Box */
+    .sourcing-card {
+      background-color: var(--surface);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sourcing-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: #0f0f0f;
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 8px;
+    }
+
+    .sourcing-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .sourcing-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--green);
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background-color: #222;
+      color: var(--text);
+      border: 1px solid #333;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #404040;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+      background-color: rgba(118, 185, 0, 0.12);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--green);
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Footer Connect */
+    .footer-connect {
+      text-align: center;
+      padding: 72px 0 48px;
+    }
+
+    .footer-connect h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-connect .subtitle {
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .footer-connect p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .footer-email {
+      display: inline-block;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .footer-email:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      margin-top: 56px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 64px 0 48px;
+      }
+      section {
+        padding: 52px 0;
+      }
+      .sourcing-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">NVIDIA Taiwan Recruiting</div>
+      <h1>Thinking about joining<br /><span>NVIDIA Taiwan?</span></h1>
+      <p>
+        I'm <strong>Abby Kuo</strong>, a Talent Sourcer at NVIDIA Taiwan focusing on early career recruiting
+        (RDSS / Student Intern / NCG) for hardware and system design teams. Feel free to reach out!
+      </p>
+      <div class="btn-group">
+        <a
+          class="btn btn-primary"
+          href="mailto:abkuo@nvidia.com?cc=campus.tw@nvidia.com&subject=%5Bvia%20Abby%5D%202027%20RDSS%2FIntern%2FNCG_Name_University_Major&body=Hi%20Abby%2C%0A%0APlease%20find%20my%20English%20resume%20and%20academic%20transcripts%20(Bachelor%27s%20%26%20Master%27s)%20attached.%0A%0A-%20Name%3A%0A-%20University%20%26%20Major%3A%0A-%20Expected%20Graduation%20(YYYY%2FMM)%3A%0A-%20Role%20of%20Interest%20(NCG%20%2F%20Intern%20%2F%20RDSS)%3A%0A-%20Military%20Service%20Eligibility%20(for%20RDSS)%3A%0A"
+        >
+          Send me your resume (Email)
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://bit.ly/49SM5oT"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Open Roles (Eightfold)
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://www.linkedin.com/in/abbykuoin"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DIRECT SOURCING SUBMISSION -->
+  <section id="apply">
+    <div class="container">
+      <div class="section-eyebrow">Direct Sourcing Application</div>
+      <h2 class="section-title">How to submit your resume to me</h2>
+      <div class="sourcing-card">
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          為了讓我能即時追蹤您的應徵進度並協助轉交對應的硬體／系統設計團隊，建議將您的
+          <strong>英文履歷 + 歷年修課成績單（學士 + 碩士）</strong> 直接寄給 Abby（可同時副本給校招信箱），並在信件主旨加上追蹤代碼
+          <strong>[via Abby]</strong>：
+        </p>
+
+        <div class="sourcing-row">
+          <div>
+            <span class="sourcing-label">Direct Email（Abby 個人信箱・推薦）</span>
+            <span class="sourcing-value" id="abby-email-val">abkuo@nvidia.com</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('abby-email-val', this)">Copy</button>
+        </div>
+
+        <div class="sourcing-row">
+          <div>
+            <span class="sourcing-label">Campus Recruiting Email（校招收件信箱）</span>
+            <span class="sourcing-value" id="email-val">campus.tw@nvidia.com</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('email-val', this)">Copy</button>
+        </div>
+
+        <div class="sourcing-row">
+          <div>
+            <span class="sourcing-label">Required Subject Line（信件主旨格式）</span>
+            <span class="sourcing-value" id="subj-val">[via Abby] 2027 RDSS_Name_University_Major</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('subj-val', this)">Copy</button>
+        </div>
+
+        <p style="color: var(--muted); font-size: 0.85rem;">
+          * 請於履歷中註明<strong>預計畢業年月</strong>；應徵研發替代役（RDSS）的同學請一併標註役別資格。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NVIDIA TAIWAN -->
+  <section id="why">
+    <div class="container">
+      <div class="section-eyebrow">Why NVIDIA Taiwan</div>
+      <h2 class="section-title">Like No Place You've Ever Worked</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Work That Matters</h3>
+          <p>You'll solve some of the world's hardest problems and discover never-before-seen ways to improve the quality of life for people everywhere.</p>
+        </div>
+        <div class="card">
+          <h3>Culture of Belonging</h3>
+          <p>We're an eclectic, passionate group of professionals dedicated to solving the world's biggest challenges. Everyone contributes. Everyone belongs.</p>
+        </div>
+        <div class="card">
+          <h3>Caring For Your Health</h3>
+          <p>When it comes to your health, there's no such thing as one-size-fits-all. We offer a range of resources to support your unique needs.</p>
+        </div>
+        <div class="card">
+          <h3>Financial Resources</h3>
+          <p>Fund your future with our stock-purchase and retirement-savings plans. Our compensation programs are designed to reward your contributions.</p>
+        </div>
+        <div class="card">
+          <h3>Time Off and Holidays</h3>
+          <p>Take time to recharge with our time-off benefits, as well as paid holidays throughout the year.</p>
+        </div>
+        <div class="card">
+          <h3>Support Programs</h3>
+          <p>Make sure you and your loved ones get all the support you need, from caregiver assistance to mental health resources and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN ROLES -->
+  <section id="roles">
+    <div class="container">
+      <div class="section-eyebrow">Open Roles (2027)</div>
+      <h2 class="section-title">Areas I recruit for</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="role-tag">NCG 2027</div>
+          <h3>PCB Design & AI EDA</h3>
+          <p>PCB Design Engineer (JR2027612), PCB Design EDA and AI Engineer (JR2027611), System/Board Design Engineer – LDE.</p>
+        </div>
+        <div class="card">
+          <div class="role-tag">Student Intern 2027</div>
+          <h3>System Design (LDE)</h3>
+          <p>System Design Intern, LDE - 2027 (JR2021952). Schematics, power delivery, high-speed interfaces (PCIe, DDR), bring-up and validation.</p>
+        </div>
+        <div class="card">
+          <div class="role-tag">RDSS Intern 研發替代役</div>
+          <h3>Mixed-Signal Design & Verification</h3>
+          <p>Analog / Mixed-Signal Circuit Designer & Verification Engineer (JR2030816, JR2030200, JR2030202, JR2030365, JR2030201, JR2030298, JR2030537, JR2031027, JR2031204).</p>
+        </div>
+        <div class="card">
+          <div class="role-tag">RDSS Intern 研發替代役</div>
+          <h3>Test & Failure Analysis</h3>
+          <p>Test Methodology Engineer (JR2028880) and Chip Level Defect Localization and Failure Analysis Engineer (JR2028296).</p>
+        </div>
+        <div class="card">
+          <div class="role-tag">RDSS Intern 研發替代役</div>
+          <h3>Signal & Power Integrity</h3>
+          <p>Signal and Power Integrity Engineer (JR2030717). High-speed channel modeling, SI/PI simulation, and board-level verification.</p>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+          <h3>Explore all openings</h3>
+          <p style="margin-bottom: 16px;">Check full job descriptions and requirements directly on our Eightfold portal.</p>
+          <a class="btn btn-primary" href="https://bit.ly/49SM5oT" target="_blank" rel="noopener noreferrer">
+            View All JDs →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Common questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How do I submit my resume?</summary>
+          <p>Click "Send me your resume" at the top of this page, or email your English resume and academic transcripts (Bachelor’s & Master’s) directly to <strong>abkuo@nvidia.com</strong> (CC: campus.tw@nvidia.com) with the subject line: <strong>[via Abby] 2027 RDSS/Intern/NCG_Name_University_Major</strong>.</p>
+        </details>
+        <details>
+          <summary>What should I prepare for the interview?</summary>
+          <p>Be ready to walk through your thesis, lab work, tape-out or board-level projects, and the technical trade-offs you made. Some roles also start with a short technical or coding test—please watch your email closely.</p>
+        </details>
+        <details>
+          <summary>What positions are currently open?</summary>
+          <p>I currently focus on 2027 hardware and system design roles in Taiwan, including Mixed-Signal Design/Verification, PCB Design & AI EDA, LDE System/Board Design, Test Methodology, SI/PI, and Failure Analysis.</p>
+        </details>
+        <details>
+          <summary>What is the general hiring process?</summary>
+          <p>After your resume is reviewed, matching candidates will be invited to an online assessment (if applicable) and technical interviews with the hiring team, followed by final review and offer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CONNECT -->
+  <footer class="footer-connect">
+    <div class="container">
+      <h2>Let's connect, Abby Kuo</h2>
+      <div class="subtitle">Talent Sourcer · NVIDIA Taiwan</div>
+      <p>Feel free to reach out about open roles or to learn more about life at NVIDIA.</p>
+      <a class="footer-email" href="mailto:abkuo@nvidia.com">abkuo@nvidia.com</a>
+      <div class="btn-group">
+        <a
+          class="btn btn-primary"
+          href="mailto:abkuo@nvidia.com?cc=campus.tw@nvidia.com&subject=%5Bvia%20Abby%5D%202027%20RDSS%2FIntern%2FNCG_Name_University_Major"
+        >
+          Send Resume
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://www.linkedin.com/in/abbykuoin"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn Profile
+        </a>
+      </div>
+      <div class="copyright">
+        © 2026 Abby Kuo · NVIDIA Taiwan. This page is for informational purposes and subject to change.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => {
+          btn.innerText = original;
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
